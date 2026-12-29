@@ -1,0 +1,167 @@
+.screen {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.keyboard {
+    width: 348px;
+    height: 338px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.title {
+    width: 214px;
+    height: 42px;
+    color: #ffffff;
+    text-align: center;
+}
+.spelling {
+    width: 302px;
+    height: 46px;
+    justify-content: space-between;
+    align-items: center;
+}
+.mode {
+    width: 62px;
+    height: 42px;
+    color: #a1afbd;
+    text-align: center;
+}
+.code {
+    width: 178px;
+    height: 42px;
+    color: #60efc2;
+    text-align: center;
+}
+.strip {
+    width: 340px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+}
+.arrow {
+    width: 50px;
+    height: 46px;
+    color: #a1afbd;
+    text-align: center;
+}
+.first {
+    width: 60px;
+    height: 44px;
+    background-color: #133a31;
+    border-radius: 14px;
+    color: #75ffcf;
+    text-align: center;
+}
+.choice {
+    width: 60px;
+    height: 46px;
+    color: #ffffff;
+    text-align: center;
+}
+.word {
+    width: 218px;
+    height: 44px;
+    background-color: #133a31;
+    border-radius: 16px;
+    color: #75ffcf;
+    text-align: center;
+}
+.keys {
+    width: 322px;
+    height: 50px;
+    justify-content: space-between;
+    align-items: center;
+}
+.key {
+    width: 104px;
+    height: 45px;
+    border-radius: 15px;
+    background-color: #22252a;
+    color: #ffffff;
+    text-align: center;
+}
+.special {
+    width: 104px;
+    height: 45px;
+    border-radius: 15px;
+    background-color: #172b2a;
+    color: #78ebce;
+    text-align: center;
+}
+.actions {
+    width: 222px;
+    height: 50px;
+    justify-content: space-between;
+    align-items: center;
+}
+.action {
+    width: 70px;
+    height: 44px;
+    border-radius: 16px;
+    background-color: #30353d;
+    color: #ffffff;
+    text-align: center;
+}
+.confirm {
+    width: 70px;
+    height: 44px;
+    border-radius: 16px;
+    background-color: #60efc2;
+    color: #04211a;
+    text-align: center;
+}
+.panel {
+    width: 300px;
+    height: 320px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.line {
+    width: 274px;
+    height: 42px;
+    color: #ffffff;
+    text-align: center;
+}
+.turns {
+    width: 222px;
+    height: 54px;
+    justify-content: space-between;
+    align-items: center;
+}
+.turn {
+    width: 108px;
+    height: 46px;
+    border-radius: 16px;
+    background-color: #22252a;
+    color: #ffffff;
+    text-align: center;
+}
+.switcher {
+    width: 62px;
+    height: 42px;
+    color: #78ebce;
+    background-color: #172b2a;
+    border-radius: 12px;
+    text-align: center;
+}
+.erase {
+    width: 70px;
+    height: 44px;
+    border-radius: 16px;
+    background-color: #b92334;
+    color: #ffffff;
+    text-align: center;
+}
+.lines {
+    width: 274px;
+    height: 168px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

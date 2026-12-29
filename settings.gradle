@@ -1,0 +1,2 @@
+rootProject.name = '轻鸿蒙输入法'
+include ':entry'

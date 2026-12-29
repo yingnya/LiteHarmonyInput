@@ -1,0 +1,59 @@
+<div class="screen" onswipe="swipe">
+    <div class="keyboard" if="{{keyboard}}">
+        <text class="title">{{title}}</text>
+        <div class="spelling">
+            <text class="switcher" onclick="openModes">切换</text>
+            <text class="code">{{code}}</text>
+            <text class="mode" onclick="after">{{right}}</text>
+        </div>
+        <div class="strip" if="{{single}}">
+            <text class="arrow" onclick="prev">{{previous}}</text>
+            <text class="first" onclick="first">{{c0}}</text>
+            <text class="choice" onclick="second">{{c1}}</text>
+            <text class="choice" onclick="third">{{c2}}</text>
+            <text class="choice" onclick="fourth">{{c3}}</text>
+            <text class="arrow" onclick="next">{{following}}</text>
+        </div>
+        <div class="strip" if="{{phrase}}">
+            <text class="word" onclick="first">{{c0}}</text>
+        </div>
+        <div class="keys">
+            <text class="special" onclick="one">{{k1}}</text>
+            <text class="key" onclick="two">{{k2}}</text>
+            <text class="key" onclick="three">{{k3}}</text>
+        </div>
+        <div class="keys">
+            <text class="key" onclick="four">{{k4}}</text>
+            <text class="key" onclick="five">{{k5}}</text>
+            <text class="key" onclick="six">{{k6}}</text>
+        </div>
+        <div class="keys">
+            <text class="key" onclick="seven">{{k7}}</text>
+            <text class="key" onclick="eight">{{k8}}</text>
+            <text class="key" onclick="nine">{{k9}}</text>
+        </div>
+        <div class="actions">
+            <text class="erase" onclick="erase">退格</text>
+            <text class="action" onclick="zero">{{zeroLabel}}</text>
+            <text class="confirm" onclick="done">完成</text>
+        </div>
+    </div>
+    <div class="panel" if="{{review}}">
+        <text class="title">{{heading}}</text>
+        <div class="lines" if="{{reading}}">
+            <text class="line">{{line1}}</text>
+            <text class="line">{{line2}}</text>
+            <text class="line">{{line3}}</text>
+            <text class="line">{{line4}}</text>
+        </div>
+        <div class="turns" if="{{hasPages}}">
+            <text class="turn" onclick="earlier">{{turnLeft}}</text>
+            <text class="turn" onclick="later">{{turnRight}}</text>
+        </div>
+        <div class="turns">
+            <text class="turn" onclick="primaryAction">{{action}}</text>
+            <text class="turn" onclick="leave">{{exitLabel}}</text>
+        </div>
+        <text class="turn" if="{{choosing}}" onclick="edit">返回</text>
+    </div>
+</div>

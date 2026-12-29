@@ -1,0 +1,15 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 tools/generate.py --check
+      - run: node tests/run.cjs
+      - run: python3 tests/layout.py
+      - run: python3 tools/preview.py preview.html
+      - run: python3 tools/generate.py --expanded
+      - run: node tests/run.cjs --expanded

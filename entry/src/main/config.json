@@ -1,0 +1,41 @@
+{
+  "app": {
+    "bundleName": "com.quantstrato.t9",
+    "vendor": "QuantStrato",
+    "version": {
+      "code": 1004,
+      "name": "0.3.1"
+    },
+    "apiVersion": {
+      "compatible": 6,
+      "target": 6
+    }
+  },
+  "deviceConfig": {},
+  "module": {
+    "deviceType": [
+      "liteWearable"
+    ],
+    "distro": {
+      "deliveryWithInstall": true,
+      "moduleName": "entry",
+      "moduleType": "entry"
+    },
+    "abilities": [
+      {
+        "name": "default",
+        "type": "page",
+        "label": "$string:entry_MainAbility",
+        "icon": "$media:icon"
+      }
+    ],
+    "js": [
+      {
+        "name": "default",
+        "pages": [
+          "pages/index/index"
+        ]
+      }
+    ]
+  }
+}

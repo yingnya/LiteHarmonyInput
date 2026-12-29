@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子输入法 · 离线体验</title>
+<!--NOTICE-->
+<style>
+/*LITE_CSS*/
+*{box-sizing:border-box}
+body{margin:0;background:#0e1215;color:#f2f6f7;font:16px/1.6 system-ui,sans-serif}
+main{display:flex;align-items:center;justify-content:center;gap:clamp(36px,7vw,100px);;min-height:100vh;padding:36px 20px}
+section{width:min(350px,100%)}
+h1{font-size:40px;letter-spacing:2px;margin:8px 0 12px}
+p{color:#adb7be;margin:0 0 24px}
+small{color:#71efc9;letter-spacing:2px;font-weight:600}
+#watch{background:black;border-radius:50%;position:absolute;inset:0;box-shadow:0 0 0 4px #20272c,0 0 0 6px #444f56,0 12px 60px #0008;overflow:hidden;transform-origin:top left;touch-action:manipulation;user-select:none}
+#frame{position:relative;flex-shrink:0}
+#watch div,#watch span{display:flex;flex-shrink:0}
+#watch span{justify-content:center;align-items:center;white-space:pre;font-size:23px}
+#watch [hidden]{display:none}
+[data-action],button{cursor:pointer;border:0;transition:filter .1s}
+[data-action]:hover{filter:brightness(1.4)}
+[data-action]:active{transform:scale(.94)}
+button{font:inherit;color:#f2f6f7;border-radius:10px;padding:9px 14px;background:#222b31}
+button:hover{background:#303c42}
+button[aria-pressed=true]{background:#14473d;color:#94ffdb}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+#samples{margin:0 0 28px;display:grid;gap:6px}
+#samples button{display:flex;justify-content:space-between}
+b{color:#81e3c7;font:16px/1.6 monospace}
+footer{margin-top:20px;color:#95a0a6;font-size:13px}
+#watch a,footer a{color:#81e3c7}
+#resume{margin:auto;color:#6bf7c5}
+@media(max-width:900px){main{flex-direction:column;padding:30px 14px;gap:32px}h1{font-size:28px}section{width:min(440px,100%)}p{margin-bottom:12px}#samples{margin-bottom:16px}}
+</style>
+<main>
+<div id="frame"><div id="watch"><!--HML--><button id="resume" hidden>重新打开</button></div></div>
+<section>
+<small>QUANTUM T9　/　API 6</small>
+<h1>量子输入法</h1>
+<p>点“切换”，直接选择中文拼音、数字、英文或符号。英文先按字母所在的键，再点候选字母。下面的按钮可以试打拼音。</p>
+<div id="samples">
+<button data-code="64426">你好<b>64426</b></button>
+<button data-code="94664486">中国<b>94664486</b></button>
+<button data-code="746946">拼音<b>746946</b></button>
+</div>
+<nav><button data-size="416">416 px</button><button data-size="466">466 px</button><button id="reset">重置</button></nav>
+<footer>浏览器字体与手表可能有差异 · <a href="https://github.com/yingnya/LiteHarmonyInput">GitHub 源码</a></footer>
+</section>
+</main>
+<script>
+const watch = document.querySelector('#watch');
+const resume = document.querySelector('#resume');
+const screenRoot = watch.querySelector('.screen');
+let stopped = false;
+const app = { terminate() { stopped = true; } };
+/*SOURCES*/
+const vm = Object.assign({}, options.data, options);
+const digits = 'zero one two three four five six seven eight nine'.split(' ');
+function render() {
+  screenRoot.hidden = stopped;
+  resume.hidden = !stopped;
+  watch.style.display = stopped ? 'flex' : 'block';
+  watch.querySelectorAll('[data-if]').forEach(el => el.hidden = !vm[el.dataset.if]);
+  watch.querySelectorAll('[data-bind]').forEach(el => el.textContent = vm[el.dataset.bind]);
+}
+function reset() { stopped = false; vm.onInit(); render(); }
+function act(name) { if (!stopped) { vm[name](); render(); } }
+watch.querySelectorAll('[data-action]').forEach(el => {
+  el.setAttribute('role','button'); el.tabIndex=0;
+  el.onclick = () => act(el.dataset.action);
+  el.onkeydown = e => { if(e.key==='Enter'){e.stopPropagation();el.click();} };
+});
+let diameter = 416;
+function resize() {
+  const ratio = Math.min(1, (innerWidth - 48) / diameter);
+  const frame = document.querySelector('#frame');
+  frame.style.width = frame.style.height = diameter * ratio + 'px';
+  watch.style.width = watch.style.height = diameter + 'px';
+  watch.style.transform = 'scale(' + ratio + ')';
+  document.querySelectorAll('[data-size]').forEach(btn => btn.setAttribute('aria-pressed', +btn.dataset.size === diameter));
+}
+document.querySelectorAll('[data-size]').forEach(btn => btn.onclick = () => {diameter = +btn.dataset.size;resize();});
+document.querySelectorAll('[data-code]').forEach(btn => btn.onclick = () => {
+  if (stopped) reset();
+  if (vm.review) vm.edit();
+  vm.openModes();
+  vm.earlier();
+  if (vm.k1 === '清码') vm.one();
+  for (const digit of btn.dataset.code) act(digits[+digit]);
+  btn.blur();
+});
+document.querySelector('#reset').onclick = resume.onclick = reset;
+window.onresize = resize;
+let touchX = 0;
+watch.ontouchstart = e => touchX = e.touches[0].clientX;
+watch.ontouchend = e => { if (e.changedTouches[0].clientX - touchX > 65) {e.preventDefault();vm.swipe({direction:'right'});render();} };
+window.onkeydown = e => {
+  if (stopped || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') { vm.swipe({direction:'right'}); render(); return; }
+  if (!vm.keyboard || (e.target.tagName==='BUTTON' && (e.key==='Enter'||e.key===' '))) return;
+  const name = digits[e.key] || ({Backspace:'erase',Enter:'done',' ':'zero',ArrowLeft:'prev',ArrowRight:'next'})[e.key];
+  if (name) {e.preventDefault();act(name);}
+};
+resize(); reset();
+</script>
+</html>
